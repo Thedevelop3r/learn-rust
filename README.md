@@ -4,7 +4,9 @@
 > I have 7 years of experience in programming and a strong grip over multiple languages and concepts regarding functional/procedural/object-oriented programming.
 
 >[!NOTE]
-> Humans have this urge and tendency of evolving to suvive the dynamic world we live in. Developers around the world are migrating to **RUST** significantly faster given the safety and coding style it implements strictly which eliminates the existence of the most common bugs, security vulnerabilities, **memory leaks** and many more problems. The software world is shifting toward Rust favoured applications/distributed-systems/complex-graphical-user-interfaces because of the features it provides out of the box. therefore instead of relying on **LLM Generated Code** I am preparing myself to dive deep into the Ocean of Rust and 
+> Humans have this urge and tendency of evolving to suvive the dynamic world we live in. Developers around the world are migrating to **RUST** significantly faster given the safety and coding style it implements strictly which eliminates the existence of the most common bugs, security vulnerabilities, **memory leaks** and many more problems. The software world is shifting toward Rust favoured applications/distributed-systems/complex-graphical-user-interfaces because of the features it provides out of the box. therefore instead of relying on **LLM Generated Code**. 
+~~i use to generate rust code through LLM assistance previously~~. 
+I am preparing myself to dive deep into the Ocean of Rust and 
 ~~struggle~~ alongside other rustacians and in a never ending battle against the borrow checker.
 
 ***
