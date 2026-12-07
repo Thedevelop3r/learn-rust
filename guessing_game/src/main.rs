@@ -6,7 +6,7 @@ fn main() {
     println!("Please input your guess.");
     // we create a mutable variable 'guess' with type string
     // !Note: keep in mind that 'guess' will not allocate any initial buffer.
-    // if you know the what the size of 'guess' variable should be, you should
+    // if you know what the size of 'guess' variable should be, you should
     // give it that size to prevent excessive memory allocation later.
     let mut guess = String::new();
     // lets take input from the user!
