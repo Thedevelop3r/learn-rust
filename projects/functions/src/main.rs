@@ -73,10 +73,10 @@ fn calculator() {
     println!("Welcome to Calculator!");
     let mut stored_number: i64 = 0; // persistance across the loop
     loop {
-        let choice = take_input();
         println!(
             "\n\t\t-----Stored Number-( {stored_number} )-----\n\nChoices:\n1:store a number\n2:addition\n3:subtraction\n4:multiplication\n5:division\n6:back to main menu"
         );
+        let choice = take_input();
         if choice == 1 {
             println!("Type a number to store it");
             // store the value
