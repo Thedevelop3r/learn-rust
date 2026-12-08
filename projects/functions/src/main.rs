@@ -6,12 +6,10 @@
 use std::io;
 
 // A small arthmatic calculator
-
 fn calculator() {
     // nested function
-    fn perform(op: char, into: i64) -> i64 {
+    fn perform(op: char, into: &mut i64) -> i64 {
         // a for addition, s for sabtraction, m for multiplication, d for division
-        let mut result: i64 = 0;
         let mut formated_string = String::new();
         if op == 'a' {
             formated_string = String::from("added into");
@@ -37,23 +35,23 @@ fn calculator() {
             };
 
             if op == 'a' {
-                result = into + input_value;
+                *into = *into + input_value;
             } else if op == 's' {
-                result = into - input_value;
+                *into = *into - input_value;
             } else if op == 'm' {
-                result = into * input_value;
+                *into = *into * input_value;
             } else if op == 'd' {
                 // division by zero error
-                if into == 0 || input_value == 0 {
+                if *into == 0 || input_value == 0 {
                     println!("Incorrect value, you cannot divide by zero");
-                    return into; // reseting the stored value back to what it was instead of overwriting!
+                    return *into; // reseting the stored value back to what it was instead of overwriting!
                 }
-                result = into / input_value;
+                *into = *into / input_value;
             }
             //break out of loop
             break;
         } // loop end
-        return result; // removing return and semicolon would have also worked but i just like to be expilicit, well atleast for now!
+        return *into; // removing return and semicolon would have also worked but i just like to be expilicit, well atleast for now!
     }
 
     println!("Welcome to Calculator!");
@@ -88,16 +86,16 @@ fn calculator() {
                 }
             };
             // store the value
-            stored_number = input_value.clone();
+            stored_number = input_value;
             continue; // next iteration
         } else if choice == 2 {
-            stored_number = perform('a', stored_number); // addition
+            stored_number = perform('a', &mut stored_number); // addition
         } else if choice == 3 {
-            stored_number = perform('s', stored_number); // subtraction
+            stored_number = perform('s', &mut stored_number); // subtraction
         } else if choice == 4 {
-            stored_number = perform('m', stored_number); // multiplication
+            stored_number = perform('m', &mut stored_number); // multiplication
         } else if choice == 5 {
-            stored_number = perform('d', stored_number); // multiplication
+            stored_number = perform('d', &mut stored_number); // multiplication
         } else if choice == 6 {
             break; // simply breakout of this function
         }
