@@ -42,7 +42,7 @@ fn calculator() {
     fn perform_calculation(op: char, stored_number: &mut i64) -> i64 {
         // a for addition, s for sabtraction, m for multiplication, d for division
         if op == 'a' {
-            let formated_string = String::from("added stored_number");
+            let formated_string = String::from("added into");
             print_to_screen(&formated_string);
             let user_input = take_input();
             *stored_number = perform_addition(&stored_number, &user_input);
