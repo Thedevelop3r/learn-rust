@@ -7,21 +7,12 @@ use std::io;
 
 // A small arthmatic calculator
 fn calculator() {
-    // nested function
-    fn perform(op: char, into: &mut i64) -> i64 {
-        // a for addition, s for sabtraction, m for multiplication, d for division
-        let mut formated_string = String::new();
-        if op == 'a' {
-            formated_string = String::from("added into");
-        } else if op == 's' {
-            formated_string = String::from("subtracted from");
-        } else if op == 'm' {
-            formated_string = String::from("multiplied by");
-        } else if op == 'd' {
-            formated_string = String::from("divided by");
-        }
+    // nested functions
+    fn print_to_screen(operation: &String) {
+        println!("Type a number to be {operation} the stored number!");
+    }
+    fn take_input() -> i64 {
         loop {
-            println!("Type a number to be {formated_string} the stored number!");
             let mut input_value = String::with_capacity(24);
             io::stdin()
                 .read_line(&mut input_value)
@@ -33,69 +24,72 @@ fn calculator() {
                     continue;
                 }
             };
-
-            if op == 'a' {
-                *into = *into + input_value;
-            } else if op == 's' {
-                *into = *into - input_value;
-            } else if op == 'm' {
-                *into = *into * input_value;
-            } else if op == 'd' {
-                // division by zero error
-                if *into == 0 || input_value == 0 {
-                    println!("Incorrect value, you cannot divide by zero");
-                    return *into; // reseting the stored value back to what it was instead of overwriting!
-                }
-                *into = *into / input_value;
+            break input_value;
+        }
+    }
+    fn perform_addition(x: &i64, y: &i64) -> i64 {
+        return *x + *y;
+    }
+    fn perform_subtraction(x: &i64, y: &i64) -> i64 {
+        return *x - *y;
+    }
+    fn perform_multiplication(x: &i64, y: &i64) -> i64 {
+        return *x * *y;
+    }
+    fn perform_division(x: &i64, y: &i64) -> i64 {
+        return *x / *y;
+    }
+    fn perform_calculation(op: char, stored_number: &mut i64) -> i64 {
+        // a for addition, s for sabtraction, m for multiplication, d for division
+        if op == 'a' {
+            let formated_string = String::from("added stored_number");
+            print_to_screen(&formated_string);
+            let user_input = take_input();
+            *stored_number = perform_addition(&stored_number, &user_input);
+        } else if op == 's' {
+            let formated_string = String::from("subtracted from");
+            print_to_screen(&formated_string);
+            let user_input = take_input();
+            *stored_number = perform_subtraction(&stored_number, &user_input);
+        } else if op == 'm' {
+            let formated_string = String::from("multiplied by");
+            print_to_screen(&formated_string);
+            let user_input = take_input();
+            *stored_number = perform_multiplication(&stored_number, &user_input);
+        } else if op == 'd' {
+            let formated_string = String::from("divided by");
+            print_to_screen(&formated_string);
+            let user_input = take_input();
+            // division by zero error
+            if *stored_number == 0 || user_input == 0 {
+                println!("Incorrect value, you cannot divide by zero");
+                return *stored_number; // reseting the stored value back to what it was instead of overwriting!
             }
-            //break out of loop
-            break;
-        } // loop end
-        return *into; // removing return and semicolon would have also worked but i just like to be expilicit, well atleast for now!
+            *stored_number = perform_division(&stored_number, &user_input);
+        }
+        return *stored_number; // removing return and semicolon would have also worked but i just like to be expilicit, well atleast for now!
     }
 
     println!("Welcome to Calculator!");
     let mut stored_number: i64 = 0; // persistance across the loop
     loop {
-        let mut choice = String::with_capacity(1); // reinitialze every iteration
+        let choice = take_input();
         println!(
             "\n\t\t-----Stored Number-( {stored_number} )-----\n\nChoices:\n1:store a number\n2:addition\n3:subtraction\n4:multiplication\n5:division\n6:back to main menu"
         );
-        io::stdin()
-            .read_line(&mut choice)
-            .expect("Failed to read line!");
-        let choice: i8 = match choice.trim().parse() {
-            Ok(number) => number,
-            Err(_) => {
-                println!("Incorrect input!");
-                continue;
-            }
-        };
-
         if choice == 1 {
             println!("Type a number to store it");
-            let mut input_value = String::with_capacity(24);
-            io::stdin()
-                .read_line(&mut input_value)
-                .expect("Failed to read line!");
-            let input_value: i64 = match input_value.trim().parse() {
-                Ok(number) => number,
-                Err(_) => {
-                    println!("Incorrect input!");
-                    continue;
-                }
-            };
             // store the value
-            stored_number = input_value;
+            stored_number = take_input();
             continue; // next iteration
         } else if choice == 2 {
-            stored_number = perform('a', &mut stored_number); // addition
+            stored_number = perform_calculation('a', &mut stored_number); // addition
         } else if choice == 3 {
-            stored_number = perform('s', &mut stored_number); // subtraction
+            stored_number = perform_calculation('s', &mut stored_number); // subtraction
         } else if choice == 4 {
-            stored_number = perform('m', &mut stored_number); // multiplication
+            stored_number = perform_calculation('m', &mut stored_number); // multiplication
         } else if choice == 5 {
-            stored_number = perform('d', &mut stored_number); // multiplication
+            stored_number = perform_calculation('d', &mut stored_number); // multiplication
         } else if choice == 6 {
             break; // simply breakout of this function
         }
