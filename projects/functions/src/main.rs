@@ -116,16 +116,48 @@ fn first_word_with_string_slices(s: &String) -> &str {
     }
     &s[..]
 }
+fn first_word_with_string_slices_string_litrals(s: &str) -> &str {
+    let bytes = s.as_bytes();
+    for (i, &item) in bytes.iter().enumerate() {
+        if item == b' ' {
+            return &s[0..i]; // returning the first word until space char
+        }
+    }
+    &s[..]
+}
 
 fn main() {
     // calculator();
-    let mut s = String::from("hello world");
+    // let mut s = String::from("hello world");
     // let size: usize = first_word(&s);
     // println!("First Word: {}", size);
     // s.clear(); // first word is out of scope and already dropped
     // the refrence leads to a value or memory location which is already out
     // of the scope
-    let slice_size: &str = first_word_with_string_slices(&s);
-    println!("First Word: {}", slice_size);
+    // let slice_size: &str = first_word_with_string_slices(&s);
+    // println!("First Word: {}", slice_size);
+
+    let my_string = String::from("hello world");
+    // `first_word` works on slices of `String`s, whether partial or whole.
+    let word = first_word_with_string_slices_string_litrals(&my_string[0..6]);
+    println!("First Word: {}", word);
+    let word = first_word_with_string_slices_string_litrals(&my_string[..]);
+    println!("First Word: {}", word);
+    // `first_word` also works on references to `String`s, which are equivalent
+    // to whole slices of `String`s.
+    let word = first_word_with_string_slices_string_litrals(&my_string);
+    println!("First Word: {}", word);
+    let my_string_literal = "hello world";
+    // `first_word` works on slices of string literals, whether partial or
+    // whole.
+    let word = first_word_with_string_slices_string_litrals(&my_string_literal[0..6]);
+    println!("First Word: {}", word);
+    let word = first_word_with_string_slices_string_litrals(&my_string_literal[..]);
+    println!("First Word: {}", word);
+    // Because string literals *are* string slices already,
+    // this works too, without the slice syntax!
+    let word = first_word_with_string_slices_string_litrals(my_string_literal);
+    println!("First Word: {}", word);
+
     println!("Exiting....");
 }
