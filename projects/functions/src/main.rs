@@ -96,7 +96,36 @@ fn calculator() {
     }
 }
 
+// A function which uses slices
+fn first_word(s: &String) -> usize {
+    let bytes = s.as_bytes();
+    for (i, &item) in bytes.iter().enumerate() {
+        if item == b' ' {
+            return i; // returning the first word which contains a space char
+        }
+    }
+    s.len()
+}
+
+fn first_word_with_string_slices(s: &String) -> &str {
+    let bytes = s.as_bytes();
+    for (i, &item) in bytes.iter().enumerate() {
+        if item == b' ' {
+            return &s[0..i]; // returning the first word until space char
+        }
+    }
+    &s[..]
+}
+
 fn main() {
-    calculator();
+    // calculator();
+    let mut s = String::from("hello world");
+    // let size: usize = first_word(&s);
+    // println!("First Word: {}", size);
+    // s.clear(); // first word is out of scope and already dropped
+    // the refrence leads to a value or memory location which is already out
+    // of the scope
+    let slice_size: &str = first_word_with_string_slices(&s);
+    println!("First Word: {}", slice_size);
     println!("Exiting....");
 }
