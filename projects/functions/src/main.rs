@@ -159,5 +159,12 @@ fn main() {
     let word = first_word_with_string_slices_string_litrals(my_string_literal);
     println!("First Word: {}", word);
 
+    // other types of slices
+    let a = [1, 2, 3, 4, 5];
+
+    let slice = &a[1..3]; // &[i32] type
+
+    assert_eq!(slice, &[2, 3]);
+
     println!("Exiting....");
 }
