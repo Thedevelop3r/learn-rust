@@ -13,16 +13,17 @@ struct Rectangle {
 
 fn main() {
     let rect1 = Rectangle {
-        width: 30,
-        height: 50,
+        width: 32,
+        height: 58,
     };
 
     println!(
         "STRUCT: The area of the rectangle is {} square pixels.",
         area(rect1.width, rect1.height)
     );
+    let tuple_example = (rect1.width, rect1.height);
     println!(
         "TUPLE: The area of the rectangle is {} square pixels.",
-        area_2((rect1.width, rect1.height))
+        area_2(tuple_example)
     );
 }
