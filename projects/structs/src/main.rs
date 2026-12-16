@@ -1,5 +1,5 @@
-fn area(width: u32, height: u32) -> u32 {
-    width * height
+fn area(rectangle: &Rectangle) -> u32 {
+    rectangle.width * rectangle.height
 }
 
 // fn area_2(dimensions: (u32, u32)) -> u32 {
@@ -23,17 +23,17 @@ fn main() {
 
     println!(
         "STRUCT: The area of the rectangle is {} square pixels.",
-        area(rect1.width, rect1.height)
+        area(&rect1)
     );
     println!(
         "STRUCT: The area of the rectangle is {} square pixels.",
-        area(rect2.width, rect2.height)
+        area(&rect2)
     );
     rect2.width = 300;
     rect2.height = 600;
     println!(
         "Modified->STRUCT: The area of the rectangle is {} square pixels.",
-        area(rect2.width, rect2.height)
+        area(&rect2)
     );
 
     // let tuple_example = (rect1.width, rect1.height);
